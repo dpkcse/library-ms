@@ -1,5 +1,5 @@
 import React from "react";
-import CreatableSelect from "react-select/Creatable";
+import CreatableSelect from "react-select/creatable";
 import PropTypes from 'prop-types';
 import {
     FormFeedback,
