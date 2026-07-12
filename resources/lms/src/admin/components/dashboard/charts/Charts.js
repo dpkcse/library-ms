@@ -1,5 +1,5 @@
 import React, {useState, useEffect} from 'react';
-import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js';
+import { Chart as ChartJS, ArcElement, BarElement, CategoryScale, LinearScale, Tooltip, Legend } from 'chart.js';
 import {Bar, Doughnut, Pie} from 'react-chartjs-2';
 import {reduxForm, Field} from 'redux-form';
 import {
@@ -18,7 +18,7 @@ import {chartLabels, chartLabelSelector} from "../../../constants";
 import {getFormattedMessage, getFormattedOptions} from "../../../../shared/sharedMethod";
 import {icon} from "../../../../constants";
 
-ChartJS.register(ArcElement, Tooltip, Legend);
+ChartJS.register(ArcElement, BarElement, CategoryScale, LinearScale, Tooltip, Legend);
 const Charts = (props) => {
     const {
         general, onMonthSelector, setTypeOfData, chartData, change, initialize,

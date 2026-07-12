@@ -1,5 +1,3 @@
-import {CustomTooltips} from '@coreui/coreui-plugin-chartjs-custom-tooltips';
-
 const chartColors = [ '#8395fb', '#7fd81e', '#00C6FF', '#f6c223', '#e55353'];
 
 // Main Chart
@@ -97,32 +95,39 @@ export const prepareMonthlyBarChart = (chartData, labels, startDate, endDate = n
 };
 
 export const barChartOptions = {
-    tooltips: {
-        enabled: false,
-        custom: CustomTooltips
+    plugins: {
+        tooltip: {
+            enabled: true
+        },
+        legend: {
+            display: true
+        }
     },
     animation: {
         duration: 5000
     },
     maintainAspectRatio: false,
     scales: {
-        xAxes: [
-            {
-                barPercentage: 0.3,
-                ticks: {
-                    fontSize: 14,
+        x: {
+            barPercentage: 0.3,
+            ticks: {
+                font: {
+                    size: 14,
                 },
-                stacked: true
-            }],
-        yAxes: [{
+            },
+            stacked: true
+        },
+        y: {
             display: true,
             ticks: {
                 stepSize: 1,
-                fontSize: 14,
-                beginAtZero: true
+                font: {
+                    size: 14,
+                },
             },
+            beginAtZero: true,
             stacked: true
-        }],
+        },
     },
 };
 
